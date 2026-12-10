@@ -1,5 +1,52 @@
-Vịnh Hạ Long: https://commons.wikimedia.org/wiki/File:Ha_Long_Bay%2C_Vietnam_%28Unsplash%29.jpg
-Phố cổ Hội An: https://commons.wikimedia.org/wiki/File:HoiAnOldQuarter.jpg
-Cầu Vàng: https://commons.wikimedia.org/wiki/File:Da_Nang_Golden_Bridge%2C_Sun_World_Ba_Na_Hills.jpg
-Tràng An: https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex_in_Ninh_Binh.jpg
-Ruộng bậc thang Sa Pa: https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Sapa%2C_Vietnam.jpg
+Ảnh phong cảnh từ Wikimedia Commons
+
+ha-long.webp — Vịnh Hạ Long
+https://commons.wikimedia.org/wiki/File:Ha_Long_Bay%2C_Vietnam_%28Unsplash%29.jpg
+
+hoi-an.webp — Phố cổ Hội An
+https://commons.wikimedia.org/wiki/File:HoiAnOldQuarter.jpg
+
+cau-vang.webp — Cầu Vàng
+https://commons.wikimedia.org/wiki/File:Da_Nang_Golden_Bridge%2C_Sun_World_Ba_Na_Hills.jpg
+
+trang-an.webp — Tràng An
+https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex_in_Ninh_Binh.jpg
+
+sa-pa.webp — Ruộng bậc thang Sa Pa
+https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Sapa%2C_Vietnam.jpg
+
+ban-gioc.webp — Thác Bản Giốc
+https://commons.wikimedia.org/wiki/File:Ban_Gioc_Waterfall.jpg
+
+son-doong.webp — Hang Sơn Đoòng
+https://commons.wikimedia.org/wiki/File:Son_Doong_Cave_1.jpg
+
+ngo-mon.webp — Ngọ Môn
+https://commons.wikimedia.org/wiki/File:La_porte_du_midi_%28Cit%C3%A9_imp%C3%A9riale%2C_Hu%C3%A9%29.jpg
+
+mu-cang-chai.webp — Thung lũng Lìm Mông
+https://commons.wikimedia.org/wiki/File:Limmong3.jpg
+
+lang-co.webp — Vịnh Lăng Cô
+https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_%E1%BB%9F_L%C4%83ng_C%C3%B4.jpg
+
+ga-da-lat.webp — Ga Đà Lạt
+https://commons.wikimedia.org/wiki/File:Dalat_Bf_1.jpg
+
+mui-ne.webp — Đồi cát Mũi Né
+https://commons.wikimedia.org/wiki/File:M%C5%A9i_N%C3%A9_Dune.jpg
+
+thien-duong.webp — Động Thiên Đường
+https://commons.wikimedia.org/wiki/File:ThienDuongCave5.jpg
+
+my-son.webp — Thánh địa Mỹ Sơn
+https://commons.wikimedia.org/wiki/File:My_Son.jpg
+
+thien-mu.webp — Chùa Thiên Mụ
+https://commons.wikimedia.org/wiki/File:ThienMuPagoda.jpg
+
+dinh-ho-vuong.webp — Dinh thự họ Vương
+https://commons.wikimedia.org/wiki/File:Hmong_King%27s_house_at_SaPhin.jpg
+
+Trang nguồn lưu thông tin tác giả và giấy phép của từng ảnh. Các ảnh được
+đổi kích thước và chuyển sang WebP, với bản -small dành cho thẻ và dải ảnh.

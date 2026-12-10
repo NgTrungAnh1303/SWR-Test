@@ -8,6 +8,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
+import 'travel_ui.dart';
+
 class GroupTripPage extends StatefulWidget {
   final String displayName;
   final List<Map<String, String>> trips;
@@ -185,8 +187,32 @@ class _GroupTripPageState extends State<GroupTripPage> with WidgetsBindingObserv
   @override
   Widget build(BuildContext context) {
     final located=members.where((m)=>loc(m)!=null).toList();
-    return Scaffold(appBar:AppBar(title:const Text('Du lịch nhóm • Live GPS')),body:ListView(padding:const EdgeInsets.all(16),children:[
-      Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(color:const Color(0xff087F70),borderRadius:BorderRadius.circular(20)),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(Icons.groups,color:Colors.white,size:36),SizedBox(height:8),Text('Cùng đi, không lạc nhau',style:TextStyle(color:Colors.white,fontSize:25,fontWeight:FontWeight.bold)),Text('Chia sẻ GPS thật khi bạn đồng ý • Đồng bộ nhóm 3 giây • GPS 5 giây',style:TextStyle(color:Colors.white70))])),
+    final gutter = pageGutter(MediaQuery.sizeOf(context).width, maxWidth: 1080);
+    return Scaffold(appBar:AppBar(title:const Text('Du lịch nhóm • Live GPS')),body:ListView(
+      padding: EdgeInsets.fromLTRB(gutter, 20, gutter, 32), children:[
+      Container(
+        padding: const EdgeInsets.all(26),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [ocean, Color(0xff285ad9)]),
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.groups_outlined, color: Color(0xffffdb76), size: 34),
+            SizedBox(height: 10),
+            Text(
+              'Cùng đi, không lạc nhau',
+              style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w800),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Chia sẻ GPS thật khi bạn đồng ý • Đồng bộ nhóm 3 giây • GPS 5 giây',
+              style: TextStyle(color: Colors.white),
+            ),
+          ],
+        ),
+      ),
       const SizedBox(height:16),
       if(error.isNotEmpty) Card(child:Padding(padding:const EdgeInsets.all(12),child:Text(error,style:const TextStyle(color:Colors.red)))),
       if(busy) const LinearProgressIndicator(),
