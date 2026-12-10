@@ -1,10 +1,10 @@
-import 'group_trip.dart';
 import 'package:flutter/material.dart';
+
+import 'group_trip.dart';
+import 'travel_ui.dart';
 
 void main() => runApp(const DisaApp());
 const green = Color(0xff087F70);
-const ink = Color(0xff172E38);
-const canvas = Color(0xffF4F7FA);
 const accents = [
   Color(0xff087F70),
   Color(0xff4263EB),
@@ -17,7 +17,7 @@ Color roleColor(String role) => switch (role) {
   'Admin' => const Color(0xff3454B4),
   'Manager' => const Color(0xff7543A6),
   'Partner' => const Color(0xffBD641B),
-  _ => green,
+  _ => ocean,
 };
 String roleLabel(String role) => switch (role) {
   'Admin' => 'Quản trị hệ thống',
@@ -25,213 +25,6 @@ String roleLabel(String role) => switch (role) {
   'Partner' => 'Đối tác kinh doanh',
   _ => 'Khách du lịch',
 };
-
-// Offline vector artwork: no network or extra packages required.
-class TravelArt extends StatelessWidget {
-  const TravelArt({super.key, this.color = green, this.role = 'Traveler'});
-  final Color color;
-  final String role;
-  @override
-  Widget build(BuildContext context) =>
-      CustomPaint(painter: _ArtPainter(color, role), size: Size.infinite);
-}
-
-class _ArtPainter extends CustomPainter {
-  final Color color;
-  final String role;
-  _ArtPainter(this.color, this.role);
-  @override
-  void paint(Canvas c, Size s) {
-    final w = s.width, h = s.height;
-    final p = Paint();
-    p.shader = LinearGradient(
-      colors: [color, const Color(0xff17344B)],
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-    ).createShader(Offset.zero & s);
-    c.drawRect(Offset.zero & s, p);
-    p.shader = null;
-    p.color = Colors.white.withValues(alpha: .08);
-    c.drawCircle(Offset(w * .82, h * .24), h * .6, p);
-    c.drawCircle(Offset(w * .95, h * .85), h * .45, p);
-    if (role == 'Traveler') {
-      p.color = const Color(0xffFFD58A);
-      c.drawCircle(Offset(w * .83, h * .24), h * .105, p);
-      Path mountain(double a, double b, double d, double e, double f) => Path()
-        ..moveTo(w * a, h)
-        ..lineTo(w * b, h * d)
-        ..lineTo(w * e, h * f)
-        ..lineTo(w, h)
-        ..close();
-      p.color = const Color(0xff66CBB6);
-      c.drawPath(mountain(.36, .72, .32, .87, .62), p);
-      p.color = const Color(0xffB9E8D2);
-      c.drawPath(mountain(.54, .84, .48, .95, .64), p);
-      p.color = const Color(0xff146B72);
-      c.drawPath(
-        Path()
-          ..moveTo(0, h)
-          ..quadraticBezierTo(w * .58, h * .58, w, h * .85)
-          ..lineTo(w, h)
-          ..close(),
-        p,
-      );
-      p.color = Colors.white.withValues(alpha: .65);
-      p.strokeWidth = 2;
-      p.style = PaintingStyle.stroke;
-      c.drawPath(
-        Path()
-          ..moveTo(w * .68, h)
-          ..quadraticBezierTo(w * .86, h * .8, w * .78, h * .65),
-        p,
-      );
-      p.style = PaintingStyle.fill;
-    } else {
-      for (var i = 0; i < 4; i++) {
-        p.color = Colors.white.withValues(alpha: .12 + i * .07);
-        c.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(
-              w * (.65 + i * .075),
-              h * (.72 - i * .13),
-              w * .052,
-              h * (.25 + i * .13),
-            ),
-            const Radius.circular(6),
-          ),
-          p,
-        );
-      }
-      p.color = const Color(0xffFFD58A);
-      p.style = PaintingStyle.stroke;
-      p.strokeWidth = 3;
-      c.drawPath(
-        Path()
-          ..moveTo(w * .64, h * .54)
-          ..lineTo(w * .73, h * .44)
-          ..lineTo(w * .81, h * .49)
-          ..lineTo(w * .93, h * .22),
-        p,
-      );
-      p.style = PaintingStyle.fill;
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _ArtPainter old) =>
-      old.color != color || old.role != role;
-}
-
-const landmarks = <({String name, String region, String url})>[
-  (
-    name: "Vịnh Hạ Long",
-    region: "Quảng Ninh",
-    url:
-        "https://upload.wikimedia.org/wikipedia/commons/9/96/Ha_Long_Bay%2C_Vietnam_%28Unsplash%29.jpg",
-  ),
-  (
-    name: "Phố cổ Hội An",
-    region: "Đà Nẵng",
-    url:
-        "https://upload.wikimedia.org/wikipedia/commons/7/7c/HoiAnOldQuarter.jpg",
-  ),
-  (
-    name: "Cầu Vàng",
-    region: "Đà Nẵng",
-    url:
-        "https://upload.wikimedia.org/wikipedia/commons/3/34/Da_Nang_Golden_Bridge%2C_Sun_World_Ba_Na_Hills.jpg",
-  ),
-  (
-    name: "Tràng An",
-    region: "Ninh Bình",
-    url:
-        "https://upload.wikimedia.org/wikipedia/commons/9/91/Trang_An_Landscape_Complex_in_Ninh_Binh.jpg",
-  ),
-  (
-    name: "Ruộng bậc thang Sa Pa",
-    region: "Lào Cai",
-    url:
-        "https://upload.wikimedia.org/wikipedia/commons/f/ff/Rice_terraces_in_Sapa%2C_Vietnam.jpg",
-  ),
-];
-
-class LandmarkPhoto extends StatelessWidget {
-  final String url;
-  const LandmarkPhoto(this.url, {super.key});
-  @override
-  Widget build(BuildContext context) => Image.network(
-    url,
-    fit: BoxFit.cover,
-    width: double.infinity,
-    height: double.infinity,
-    errorBuilder: (context, error, stack) => const TravelArt(),
-    loadingBuilder: (context, child, progress) =>
-        progress == null ? child : const TravelArt(),
-  );
-}
-
-class LandmarkBanner extends StatelessWidget {
-  const LandmarkBanner({super.key});
-  @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      LandmarkPhoto(landmarks.first.url),
-      const DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-            colors: [Color(0xDD102B35), Color(0x44102B35)],
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
-class LandmarkCard extends StatelessWidget {
-  final String name, region, url;
-  final VoidCallback onTap;
-  const LandmarkCard({
-    super.key,
-    required this.name,
-    required this.region,
-    required this.url,
-    required this.onTap,
-  });
-  @override
-  Widget build(BuildContext context) => Card(
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(height: 150, child: LandmarkPhoto(url)),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                    color: ink,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(region, style: const TextStyle(color: Colors.blueGrey)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
-}
 
 class HeroPanel extends StatelessWidget {
   final String role, title, subtitle, detail;
@@ -242,71 +35,68 @@ class HeroPanel extends StatelessWidget {
     required this.subtitle,
     required this.detail,
   });
+
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(26),
+    borderRadius: BorderRadius.circular(24),
     child: Stack(
       children: [
         Positioned.fill(
-          child: role == 'Traveler'
-              ? const LandmarkBanner()
-              : TravelArt(color: roleColor(role), role: role),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [const Color(0xff102556), roleColor(role)],
+              ),
+            ),
+            child: role == 'Traveler'
+                ? LandmarkPhoto(
+                    landmarks.first,
+                    fullSize: true,
+                    excludeFromSemantics: true,
+                  )
+                : null,
+          ),
+        ),
+        const Positioned.fill(
+          child: DecoratedBox(decoration: BoxDecoration(gradient: photoShade)),
         ),
         Padding(
-          padding: const EdgeInsets.all(22),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: .20),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  roleLabel(role).toUpperCase(),
+          padding: const EdgeInsets.all(30),
+          child: TravelReveal(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  roleLabel(role),
                   style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 11,
+                    color: Color(0xffffdb76),
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
+                    fontSize: 13,
                   ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 27,
-                  fontWeight: FontWeight.w800,
-                  height: 1.15,
+                const SizedBox(height: 12),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 33,
+                    fontWeight: FontWeight.w800,
+                    height: 1.12,
+                    letterSpacing: -1,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                subtitle,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
-              ),
-              const SizedBox(height: 18),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: const Color(0xff17344B).withValues(alpha: .82),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
+                const SizedBox(height: 9),
+                Text(subtitle, style: const TextStyle(color: Colors.white)),
+                const SizedBox(height: 12),
+                Text(
                   detail,
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],
@@ -322,21 +112,37 @@ class Metric extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Card(
     child: Padding(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.all(15),
+      child: Row(
         children: [
-          Icon(icon, color: color, size: 23),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 25,
-              fontWeight: FontWeight.w800,
-              color: color,
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: .10),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: color, size: 19),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: const TextStyle(fontSize: 12, color: muted)),
+                const SizedBox(height: 3),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    color: ink,
+                    fontSize: 23,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -.5,
+                  ),
+                ),
+              ],
             ),
           ),
-          Text(label, style: const TextStyle(fontSize: 12, color: ink)),
         ],
       ),
     ),
@@ -390,34 +196,53 @@ class DisaApp extends StatelessWidget {
     title: 'DISA Smart Travel',
     theme: ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: green),
+      fontFamily: 'Be Vietnam Pro',
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: ocean,
+        primary: ocean,
+        secondary: sky,
+        surface: Colors.white,
+      ),
       scaffoldBackgroundColor: canvas,
       appBarTheme: const AppBarTheme(
-        backgroundColor: canvas,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        toolbarHeight: 66,
         foregroundColor: ink,
         elevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          color: ink,
-          fontSize: 20,
+          color: ocean,
+          fontSize: 18,
           fontWeight: FontWeight.w800,
         ),
       ),
       cardTheme: CardThemeData(
         color: Colors.white,
-        elevation: 0,
+        elevation: 1,
+        shadowColor: const Color(0x1f08289b),
+        surfaceTintColor: Colors.transparent,
         margin: const EdgeInsets.all(0),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: Color(0xffE5EBEF)),
+          side: const BorderSide(color: line),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
-        border: OutlineInputBorder(
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 17,
+        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+        enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Color(0xffDDE5EA)),
+          borderSide: const BorderSide(color: line),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: ocean, width: 1.5),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -469,151 +294,165 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      titleSpacing: pageGutter(MediaQuery.sizeOf(context).width),
+      title: const DisaWordmark(),
+    ),
     body: SafeArea(
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(22),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(28),
-                  child: SizedBox(
-                    height: 205,
-                    child: Stack(
-                      children: [
-                        const Positioned.fill(child: LandmarkBanner()),
-                        Padding(
-                          padding: const EdgeInsets.all(22),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Icon(
-                                Icons.explore_rounded,
-                                size: 38,
-                                color: Colors.white,
-                              ),
-                              const SizedBox(height: 12),
-                              const Text(
-                                'DISA',
-                                style: TextStyle(
-                                  fontSize: 42,
-                                  fontWeight: FontWeight.w900,
-                                  color: Colors.white,
-                                  letterSpacing: 2,
-                                ),
-                              ),
-                              const Text(
-                                'SMART TRAVEL PLANNER',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  letterSpacing: 1.4,
-                                  fontSize: 11,
-                                ),
-                              ),
-                              const Spacer(),
-                              Text(
-                                'Khám phá theo cách của bạn',
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: .95),
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+      top: false,
+      child: LayoutBuilder(
+        builder: (context, bounds) {
+          final gutter = pageGutter(bounds.maxWidth);
+          final form = _loginForm();
+          const hero = TravelHero(title: 'Khám phá theo cách của bạn');
+          return ListView(
+            scrollCacheExtent: const ScrollCacheExtent.pixels(0),
+            padding: EdgeInsets.fromLTRB(gutter, 26, gutter, 38),
+            children: [
+              if (bounds.maxWidth >= 980)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Expanded(flex: 17, child: hero),
+                    const SizedBox(width: 22),
+                    Expanded(flex: 10, child: form),
+                  ],
+                )
+              else ...[
+                hero,
+                const SizedBox(height: 20),
+                Align(
+                  alignment: Alignment.center,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 560),
+                    child: form,
                   ),
-                ),
-                const SizedBox(height: 28),
-                const Text(
-                  'Chào mừng trở lại',
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w800,
-                    color: ink,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                const Text('Đăng nhập để tiếp tục hành trình.'),
-                const SizedBox(height: 22),
-                TextField(
-                  controller: email,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    prefixIcon: Icon(Icons.email_outlined),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: pass,
-                  obscureText: hide,
-                  onSubmitted: (_) => login(),
-                  decoration: InputDecoration(
-                    labelText: 'Mật khẩu',
-                    prefixIcon: const Icon(Icons.lock_outline),
-                    suffixIcon: IconButton(
-                      onPressed: () => setState(() => hide = !hide),
-                      icon: Icon(
-                        hide ? Icons.visibility : Icons.visibility_off,
-                      ),
-                    ),
-                  ),
-                ),
-                if (error.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      error,
-                      style: const TextStyle(color: Colors.red),
-                    ),
-                  ),
-                const SizedBox(height: 18),
-                FilledButton.icon(
-                  onPressed: login,
-                  icon: const Icon(Icons.arrow_forward),
-                  label: const Text('Đăng nhập'),
-                ),
-                const SizedBox(height: 26),
-                const Text(
-                  'Tài khoản demo',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: ink),
-                ),
-                const SizedBox(height: 6),
-                const Text('Chọn vai trò để điền nhanh thông tin.'),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: accounts.entries
-                      .map(
-                        (e) => ActionChip(
-                          avatar: Icon(
-                            Icons.person,
-                            color: roleColor(e.value),
-                            size: 17,
-                          ),
-                          backgroundColor: roleColor(
-                            e.value,
-                          ).withValues(alpha: .08),
-                          label: Text(e.value),
-                          onPressed: () {
-                            email.text = e.key;
-                            pass.text = '123456789';
-                            setState(() => error = '');
-                          },
-                        ),
-                      )
-                      .toList(),
                 ),
               ],
+              const SizedBox(height: 32),
+              const TravelReveal(child: LandscapeMarquee()),
+            ],
+          );
+        },
+      ),
+    ),
+  );
+
+  Widget _loginForm() => TravelReveal(
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 500),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 26),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: line),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0e08289b),
+            blurRadius: 28,
+            offset: Offset(0, 7),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Chào mừng trở lại',
+            style: TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w800,
+              color: ink,
             ),
           ),
-        ),
+          const SizedBox(height: 6),
+          const Text(
+            'Đăng nhập để tiếp tục hành trình.',
+            style: TextStyle(color: muted),
+          ),
+          const SizedBox(height: 22),
+          TextField(
+            controller: email,
+            keyboardType: TextInputType.emailAddress,
+            decoration: const InputDecoration(
+              labelText: 'Email',
+              prefixIcon: Icon(Icons.email_outlined),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: pass,
+            obscureText: hide,
+            onSubmitted: (_) => login(),
+            decoration: InputDecoration(
+              labelText: 'Mật khẩu',
+              prefixIcon: const Icon(Icons.lock_outline),
+              suffixIcon: IconButton(
+                onPressed: () => setState(() => hide = !hide),
+                icon: Icon(hide ? Icons.visibility : Icons.visibility_off),
+              ),
+            ),
+          ),
+          if (error.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(error, style: const TextStyle(color: Colors.red)),
+            ),
+          const SizedBox(height: 18),
+          FilledButton.icon(
+            onPressed: login,
+            style: FilledButton.styleFrom(minimumSize: const Size(0, 46)),
+            icon: const Icon(Icons.arrow_forward),
+            label: const Text('Đăng nhập'),
+          ),
+          const SizedBox(height: 26),
+          const Text(
+            'Tài khoản demo',
+            style: TextStyle(fontWeight: FontWeight.bold, color: ink),
+          ),
+          const SizedBox(height: 6),
+          const Text('Chọn vai trò để điền nhanh thông tin.'),
+          const SizedBox(height: 10),
+          LayoutBuilder(
+            builder: (context, size) {
+              const gap = 8.0;
+              final chipWidth = size.maxWidth >= 242
+                  ? (size.maxWidth - gap) / 2
+                  : size.maxWidth;
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final account in accounts.entries)
+                    SizedBox(
+                      width: chipWidth,
+                      child: ActionChip(
+                        avatar: Icon(
+                          Icons.person_outline_rounded,
+                          color: roleColor(account.value),
+                          size: 17,
+                        ),
+                        backgroundColor: roleColor(
+                          account.value,
+                        ).withValues(alpha: .07),
+                        label: Text(account.value),
+                        side: const BorderSide(color: line),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        onPressed: () {
+                          email.text = account.key;
+                          pass.text = '123456789';
+                          setState(() => error = '');
+                        },
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ],
       ),
     ),
   );
@@ -655,10 +494,12 @@ class Dashboard extends StatelessWidget {
   void open(BuildContext c, String key, String name) => Navigator.push(
     c,
     MaterialPageRoute(
-      builder: (_) => key == 'groups' ? GroupTripPage(
-        displayName: store.profiles[email] ?? 'Traveler',
-        trips: List<Map<String, String>>.from(store.trips),
-      ) : Feature(email: email, kind: key, title: name),
+      builder: (_) => key == 'groups'
+          ? GroupTripPage(
+              displayName: store.profiles[email] ?? 'Traveler',
+              trips: List<Map<String, String>>.from(store.trips),
+            )
+          : Feature(email: email, kind: key, title: name),
     ),
   );
   List<Metric> get metrics => switch (role) {
@@ -705,179 +546,208 @@ class Dashboard extends StatelessWidget {
     ],
   };
   @override
-  Widget build(BuildContext context) => Theme(
-    data: Theme.of(
-      context,
-    ).copyWith(colorScheme: ColorScheme.fromSeed(seedColor: roleColor(role))),
-    child: Scaffold(
-      appBar: AppBar(
-        title: Row(
-          children: [
-            Icon(Icons.explore, color: roleColor(role)),
-            const SizedBox(width: 8),
-            const Text('DISA'),
-          ],
-        ),
-        actions: [
-          IconButton(
-            tooltip: 'Hồ sơ',
-            onPressed: () => open(context, 'profile', 'Hồ sơ cá nhân'),
-            icon: const Icon(Icons.account_circle_outlined),
-          ),
-          IconButton(
-            tooltip: 'Đăng xuất',
-            onPressed: () => Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (_) => const Login()),
-              (_) => false,
-            ),
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
-      body: ListenableBuilder(
-        listenable: store,
-        builder: (context, _) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          children: [
-            HeroPanel(
-              role: role,
-              title: 'Xin chào, ${store.profiles[email] ?? role}!',
-              subtitle: email,
-              detail: role == 'Traveler'
-                  ? 'Khám phá hành trình mới'
-                  : 'Trung tâm điều hành DISA',
-            ),
-            const SizedBox(height: 18),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: metrics[0]),
-                const SizedBox(width: 12),
-                Expanded(child: metrics[1]),
-              ],
-            ),
-            const SizedBox(height: 24),
-            Row(
-              children: [
-                const Expanded(
-                  child: Text(
-                    'Khám phá chức năng',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                      color: ink,
-                    ),
-                  ),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: _dashboardHeader(context),
+    body: ListenableBuilder(
+      listenable: store,
+      builder: (context, _) => LayoutBuilder(
+        builder: (context, bounds) {
+          final gutter = pageGutter(bounds.maxWidth);
+          return ListView(
+            scrollCacheExtent: const ScrollCacheExtent.pixels(0),
+            padding: EdgeInsets.fromLTRB(gutter, 24, gutter, 48),
+            children: [
+              if (role == 'Traveler')
+                TravelHero(
+                  caption: roleLabel(role),
+                  title: 'Xin chào, ${store.profiles[email] ?? role}!',
+                  subtitle: email,
+                  detail: 'Khám phá hành trình mới',
+                )
+              else
+                HeroPanel(
+                  role: role,
+                  title: 'Xin chào, ${store.profiles[email] ?? role}!',
+                  subtitle: email,
+                  detail: 'Trung tâm điều hành DISA',
                 ),
-                Text(
-                  '${menu.length} mục',
-                  style: const TextStyle(color: Colors.blueGrey),
+              const SizedBox(height: 20),
+              TravelReveal(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: metrics[0]),
+                    const SizedBox(width: 14),
+                    Expanded(child: metrics[1]),
+                  ],
                 ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            LayoutBuilder(
-              builder: (c, b) => GridView.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: b.maxWidth > 700 ? 4 : 2,
-                  mainAxisExtent: 150,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                ),
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: menu.length,
-                itemBuilder: (c, i) {
-                  final m = menu[i], color = accents[i % accents.length];
-                  return Card(
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: () => open(context, m.$3, m.$1),
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  width: 46,
-                                  height: 46,
-                                  decoration: BoxDecoration(
-                                    color: color.withValues(alpha: .12),
-                                    borderRadius: BorderRadius.circular(15),
-                                  ),
-                                  child: Icon(m.$2, color: color, size: 25),
-                                ),
-                                const Spacer(),
-                                const Icon(
-                                  Icons.arrow_outward,
-                                  size: 16,
-                                  color: Colors.blueGrey,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Expanded(
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  m.$1,
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: ink,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                    height: 1.15,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+              ),
+              const SizedBox(height: 32),
+              const _SectionTitle('Khám phá chức năng'),
+              const SizedBox(height: 15),
+              LayoutBuilder(
+                builder: (context, size) {
+                  const gap = 14.0;
+                  final columns = size.maxWidth >= 760
+                      ? 3
+                      : size.maxWidth >= 430
+                      ? 2
+                      : 1;
+                  final width = (size.maxWidth - (columns - 1) * gap) / columns;
+                  return Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      for (final (index, item) in menu.indexed)
+                        SizedBox(
+                          width: width,
+                          child: TravelReveal(
+                            order: index,
+                            child: _menuCard(context, item),
+                          ),
                         ),
-                      ),
-                    ),
+                    ],
                   );
                 },
               ),
-            ),
-            if (role == 'Traveler') ...[
-              const SizedBox(height: 24),
-              const Text(
-                'Khám phá Việt Nam',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: ink,
-                ),
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                height: 225,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: landmarks.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 12),
-                  itemBuilder: (c, i) {
-                    final p = landmarks[i];
-                    return SizedBox(
-                      width: 240,
-                      child: LandmarkCard(
-                        name: p.name,
-                        region: p.region,
-                        url: p.url,
+              if (role == 'Traveler') ...[
+                const SizedBox(height: 37),
+                const _SectionTitle('Khám phá Việt Nam'),
+                const SizedBox(height: 15),
+                LandmarkGrid(
+                  cards: [
+                    for (final place in landmarks)
+                      LandmarkCard(
+                        place: place,
                         onTap: () =>
                             open(context, 'places', 'Khám phá địa điểm'),
                       ),
-                    );
-                  },
+                  ],
                 ),
-              ),
+                const SizedBox(height: 33),
+                const TravelReveal(child: LandscapeMarquee()),
+              ],
             ],
-          ],
+          );
+        },
+      ),
+    ),
+  );
+
+  PreferredSizeWidget _dashboardHeader(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final gutter = pageGutter(width);
+    final showMenuLinks =
+        width >= 1230 && MediaQuery.textScalerOf(context).scale(12) <= 13.5;
+    return AppBar(
+      titleSpacing: gutter,
+      title: DisaWordmark(compact: width < 415),
+      actions: [
+        if (showMenuLinks)
+          for (final item in menu)
+            TravelNavLink(
+              item.$1,
+              onPressed: () => open(context, item.$3, item.$1),
+            )
+        else
+          PopupMenuButton<(String, IconData, String)>(
+            tooltip: 'Khám phá chức năng',
+            icon: const Icon(Icons.menu_rounded),
+            onSelected: (item) => open(context, item.$3, item.$1),
+            itemBuilder: (context) => [
+              for (final item in menu)
+                PopupMenuItem(
+                  value: item,
+                  child: Row(
+                    children: [
+                      Icon(item.$2, color: ocean, size: 19),
+                      const SizedBox(width: 12),
+                      Flexible(child: Text(item.$1)),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        const SizedBox(width: 4),
+        IconButton(
+          tooltip: 'Hồ sơ',
+          onPressed: () => open(context, 'profile', 'Hồ sơ cá nhân'),
+          icon: const Icon(Icons.account_circle_outlined),
         ),
+        IconButton(
+          tooltip: 'Đăng xuất',
+          onPressed: () => Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (_) => const Login()),
+            (_) => false,
+          ),
+          icon: const Icon(Icons.logout),
+        ),
+        SizedBox(width: gutter),
+      ],
+    );
+  }
+
+  Widget _menuCard(BuildContext context, (String, IconData, String) item) =>
+      Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => open(context, item.$3, item.$1),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 92),
+            child: Padding(
+              padding: const EdgeInsets.all(15),
+              child: Row(
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: const Color(0xffEDF3FF),
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: Icon(item.$2, color: ocean, size: 23),
+                  ),
+                  const SizedBox(width: 11),
+                  Expanded(
+                    child: Text(
+                      item.$1,
+                      style: const TextStyle(
+                        color: ink,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(
+                    Icons.arrow_outward_rounded,
+                    color: muted,
+                    size: 17,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.label);
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(
+      label,
+      style: const TextStyle(
+        color: ink,
+        fontSize: 26,
+        height: 1.2,
+        letterSpacing: -.75,
+        fontWeight: FontWeight.w800,
       ),
     ),
   );
@@ -979,11 +849,16 @@ class _FeatureState extends State<Feature> {
   }
 
   void openGroup({Map<String, String>? trip}) {
-    Navigator.push(context, MaterialPageRoute(builder: (_) => GroupTripPage(
-      displayName: store.profiles[widget.email] ?? 'Traveler',
-      trips: List<Map<String, String>>.from(store.trips),
-      initialTrip: trip,
-    )));
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => GroupTripPage(
+          displayName: store.profiles[widget.email] ?? 'Traveler',
+          trips: List<Map<String, String>>.from(store.trips),
+          initialTrip: trip,
+        ),
+      ),
+    );
   }
 
   List<Widget> content() {
@@ -992,11 +867,12 @@ class _FeatureState extends State<Feature> {
       case 'trips':
         return [
           action('Tạo lịch trình mới', addTrip),
-          if (store.trips.isNotEmpty) OutlinedButton.icon(
-            onPressed: () => openGroup(trip: store.trips.last),
-            icon: const Icon(Icons.groups),
-            label: const Text('Tạo nhóm từ lịch trình gần nhất'),
-          ),
+          if (store.trips.isNotEmpty)
+            OutlinedButton.icon(
+              onPressed: () => openGroup(trip: store.trips.last),
+              icon: const Icon(Icons.groups),
+              label: const Text('Tạo nhóm từ lịch trình gần nhất'),
+            ),
           if (store.trips.isEmpty)
             const Text('Chưa có chuyến đi. Hãy tạo lịch trình mới.'),
           ...store.trips.map(
@@ -1043,36 +919,38 @@ class _FeatureState extends State<Feature> {
       case 'places':
         return [
           if (role == 'Traveler')
-            ...landmarks.map(
-              (p) => LandmarkCard(
-                name: p.name,
-                region: p.region,
-                url: p.url,
-                onTap: () => showDialog(
-                  context: context,
-                  builder: (c) => AlertDialog(
-                    title: Text(p.name),
-                    content: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SizedBox(
-                          height: 160,
-                          width: double.infinity,
-                          child: LandmarkPhoto(p.url),
+            LandmarkGrid(
+              cards: landmarks
+                  .map(
+                    (p) => LandmarkCard(
+                      place: p,
+                      onTap: () => showDialog(
+                        context: context,
+                        builder: (c) => AlertDialog(
+                          title: Text(p.name),
+                          content: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                height: 160,
+                                width: double.infinity,
+                                child: LandmarkPhoto(p),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(p.region),
+                            ],
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(c),
+                              child: const Text('Đóng'),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 12),
-                        Text(p.region),
-                      ],
-                    ),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(c),
-                        child: const Text('Đóng'),
                       ),
-                    ],
-                  ),
-                ),
-              ),
+                    ),
+                  )
+                  .toList(),
             ),
           if (role == 'Partner')
             action('Thêm địa điểm', () async {
@@ -1353,7 +1231,12 @@ class _FeatureState extends State<Feature> {
     body: ListenableBuilder(
       listenable: store,
       builder: (c, _) => ListView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.fromLTRB(
+          pageGutter(MediaQuery.sizeOf(c).width, maxWidth: 1080),
+          20,
+          pageGutter(MediaQuery.sizeOf(c).width, maxWidth: 1080),
+          32,
+        ),
         children: [
           HeroPanel(
             role: role,
@@ -1397,7 +1280,12 @@ class _PlanPageState extends State<PlanPage> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Lập kế hoạch du lịch')),
     body: ListView(
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.fromLTRB(
+        pageGutter(MediaQuery.sizeOf(context).width, maxWidth: 780),
+        20,
+        pageGutter(MediaQuery.sizeOf(context).width, maxWidth: 780),
+        32,
+      ),
       children: [
         const HeroPanel(
           role: 'Traveler',
